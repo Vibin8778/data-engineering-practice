@@ -1,0 +1,47 @@
+version: 2
+
+sources:
+  - name: crm
+    database: DataEngineering_Practice
+    schema: crm
+    tables:
+      - name: customers
+        columns:
+          - name: customer_id
+            data_tests:
+              - not_null
+              - unique
+  - name: erp
+    database: DataEngineering_Practice
+    schema: erp
+    tables:
+      - name: suppliers
+        columns:
+          - name: supplier_id
+            data_tests:
+              - not_null
+              - unique
+      - name: products
+        columns:
+          - name: product_id
+            data_tests:
+              - not_null
+              - unique
+      - name: orders
+        columns:
+          - name: order_id
+            data_tests:
+              - not_null
+              - unique
+      - name: order_items
+        columns:
+          - name: order_item_id
+            data_tests:
+              - not_null
+              - unique
+      - name: payments
+        columns:
+          - name: payment_id
+            data_tests:
+              - not_null
+              - unique

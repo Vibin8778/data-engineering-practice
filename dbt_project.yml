@@ -1,0 +1,24 @@
+name: dbt_dw
+version: '1.0.0'
+config-version: 2
+profile: dataengineering_practice
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  dbt_dw:
+    +materialized: table
+    +as_columnstore: false
+    stage:
+      +schema: stage
+    prep:
+      +schema: prep
+    ssot:
+      +schema: ssot
+    presentation:
+      +schema: presentation

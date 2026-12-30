@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: stg_crm__customers
+    description: Current snapshot of crm.customers, with load metadata.
+    columns:
+      - name: customer_id
+        data_tests:
+          - not_null
+          - unique
+  - name: stg_erp__suppliers
+    description: Current snapshot of erp.suppliers, with load metadata.
+    columns:
+      - name: supplier_id
+        data_tests:
+          - not_null
+          - unique
+  - name: stg_erp__products
+    description: Current snapshot of erp.products, with load metadata.
+    columns:
+      - name: product_id
+        data_tests:
+          - not_null
+          - unique
+  - name: stg_erp__orders
+    description: Current snapshot of erp.orders, with load metadata.
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+          - unique
+  - name: stg_erp__order_items
+    description: Current snapshot of erp.order_items, with load metadata.
+    columns:
+      - name: order_item_id
+        data_tests:
+          - not_null
+          - unique
+  - name: stg_erp__payments
+    description: Current snapshot of erp.payments, with load metadata.
+    columns:
+      - name: payment_id
+        data_tests:
+          - not_null
+          - unique
