@@ -156,3 +156,34 @@ models:
       - name: meta__record_source
         data_tests:
           - not_null
+
+  - name: prep_sat__erp_payment
+    description: Latest ERP payment satellite.
+
+    columns:
+      - name: payment_sat_sk
+        data_tests:
+          - not_null
+          - unique
+
+      - name: payment_hk
+        data_tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('prep_hub__payment')
+                field: payment_hk
+
+      - name: payment_nk
+        data_tests:
+          - not_null
+          - unique
+
+      - name: meta__record_source
+        data_tests:
+          - not_null
+
+      - name: meta__loaded_at
+        data_tests:
+          - not_null

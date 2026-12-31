@@ -1,0 +1,279 @@
+version: 2
+
+models:
+  - name: rpt__sales
+    description: Detailed sales report enriched with customer and product attributes.
+
+    columns:
+      - name: order_item_hk
+        data_tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('fact__sales')
+                field: order_item_hk
+
+      - name: customer_hk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim__customer')
+                field: customer_hk
+
+      - name: product_hk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim__product')
+                field: product_hk
+
+      - name: customer_name
+        data_tests:
+          - not_null
+
+      - name: product_name
+        data_tests:
+          - not_null
+
+      - name: order_date
+        data_tests:
+          - not_null
+
+      - name: quantity
+        data_tests:
+          - not_null
+
+      - name: sales_amount
+        data_tests:
+          - not_null
+
+  - name: rpt__payments
+    description: Detailed payment report enriched with customer attributes.
+
+    columns:
+      - name: payment_hk
+        data_tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('fact__payment')
+                field: payment_hk
+
+      - name: customer_hk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim__customer')
+                field: customer_hk
+
+      - name: order_hk
+        data_tests:
+          - not_null
+
+      - name: customer_name
+        data_tests:
+          - not_null
+
+      - name: payment_date
+        data_tests:
+          - not_null
+
+      - name: payment_amount
+        data_tests:
+          - not_null
+
+      - name: payment_method
+        data_tests:
+          - not_null
+
+      - name: payment_status
+        data_tests:
+          - not_null
+
+  - name: rpt__customer_summary
+    description: Customer-level sales and payment summary.
+
+    columns:
+      - name: customer_hk
+        data_tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('dim__customer')
+                field: customer_hk
+
+      - name: customer_nk
+        data_tests:
+          - not_null
+          - unique
+
+      - name: customer_name
+        data_tests:
+          - not_null
+
+      - name: total_orders
+        data_tests:
+          - not_null
+
+      - name: total_sales
+        data_tests:
+          - not_null
+
+      - name: total_payments
+        data_tests:
+          - not_null
+
+      - name: total_payment_amount
+        data_tests:
+          - not_null
+
+      - name: total_collected_amount
+        data_tests:
+          - not_null
+
+      - name: meta__loaded_at
+        data_tests:
+          - not_null
+
+  - name: rpt__product_performance
+    description: Product-level sales performance and customer demand.
+
+    columns:
+      - name: product_hk
+        data_tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('dim__product')
+                field: product_hk
+
+      - name: product_nk
+        data_tests:
+          - not_null
+          - unique
+
+      - name: product_name
+        data_tests:
+          - not_null
+
+      - name: total_orders
+        data_tests:
+          - not_null
+
+      - name: total_customers
+        data_tests:
+          - not_null
+
+      - name: total_quantity_sold
+        data_tests:
+          - not_null
+
+      - name: total_sales
+        data_tests:
+          - not_null
+
+      - name: meta__loaded_at
+        data_tests:
+          - not_null
+
+  - name: rpt__monthly_sales
+    description: Monthly sales performance and growth analysis.
+
+    columns:
+      - name: sales_month
+        data_tests:
+          - not_null
+          - unique
+
+      - name: sales_year
+        data_tests:
+          - not_null
+
+      - name: month_number
+        data_tests:
+          - not_null
+
+      - name: total_orders
+        data_tests:
+          - not_null
+
+      - name: total_customers
+        data_tests:
+          - not_null
+
+      - name: total_products
+        data_tests:
+          - not_null
+
+      - name: total_quantity
+        data_tests:
+          - not_null
+
+      - name: total_sales
+        data_tests:
+          - not_null
+
+      - name: meta__loaded_at
+        data_tests:
+          - not_null
+
+  - name: rpt__order_reconciliation
+    description: Order-level reconciliation between sales and successful payments.
+
+    columns:
+      - name: order_hk
+        data_tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('prep_hub__order')
+                field: order_hk
+
+      - name: customer_hk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim__customer')
+                field: customer_hk
+
+      - name: total_sales
+        data_tests:
+          - not_null
+
+      - name: total_payment_amount
+        data_tests:
+          - not_null
+
+      - name: total_collected_amount
+        data_tests:
+          - not_null
+
+      - name: variance_amount
+        data_tests:
+          - not_null
+
+      - name: reconciliation_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - 'MATCHED'
+                  - 'UNDERPAID'
+                  - 'OVERPAID'
+                  - 'NO PAYMENT'
+                  - 'NO SALES'
+                  - 'UNKNOWN'
+
+      - name: meta__loaded_at
+        data_tests:
+          - not_null

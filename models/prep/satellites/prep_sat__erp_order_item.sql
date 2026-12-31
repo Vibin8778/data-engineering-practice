@@ -1,5 +1,3 @@
--- depends_on: {{ ref('prep_hub__order_item') }}
-
 {{
     config(
         materialized='table'

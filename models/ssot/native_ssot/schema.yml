@@ -1,0 +1,199 @@
+version: 2
+
+models:
+
+  - name: dim_crm_native__customer
+    description: CRM customer dimension for unified SSOT consumption.
+
+    columns:
+      - name: customer_hk
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('prep_hub__customer')
+                field: customer_hk
+
+      - name: customer_nk
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_sat_sk
+        data_tests:
+          - unique
+          - not_null
+
+
+  - name: dim_erp_native__product
+    description: ERP product dimension for unified SSOT consumption.
+
+    columns:
+      - name: product_hk
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('prep_hub__product')
+                field: product_hk
+
+      - name: product_nk
+        data_tests:
+          - unique
+          - not_null
+
+      - name: product_sat_sk
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_erp_native__supplier
+    description: ERP supplier dimension for unified SSOT consumption.
+
+    columns:
+      - name: supplier_hk
+        data_tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('prep_hub__supplier')
+                field: supplier_hk
+
+      - name: supplier_nk
+        data_tests:
+          - not_null
+          - unique
+
+      - name: supplier_sat_sk
+        data_tests:
+          - not_null
+          - unique
+
+      - name: meta__record_source
+        data_tests:
+          - not_null
+
+      - name: meta__loaded_at
+        data_tests:
+          - not_null
+
+  - name: fact_erp_native__sales
+    description: ERP sales transactions at order item grain.
+
+    columns:
+      - name: order_item_hk
+        data_tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('prep_hub__order_item')
+                field: order_item_hk
+
+      - name: order_item_nk
+        data_tests:
+          - not_null
+          - unique
+
+      - name: order_item_sat_sk
+        data_tests:
+          - not_null
+          - unique
+
+      - name: customer_hk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_crm_native__customer')
+                field: customer_hk
+
+      - name: order_hk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('prep_hub__order')
+                field: order_hk
+
+      - name: product_hk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_erp_native__product')
+                field: product_hk
+
+      - name: quantity
+        data_tests:
+          - not_null
+
+      - name: unit_price
+        data_tests:
+          - not_null
+
+      - name: sales_amount
+        data_tests:
+          - not_null
+
+      - name: meta__record_source
+        data_tests:
+          - not_null
+
+      - name: meta__loaded_at
+        data_tests:
+          - not_null
+
+  - name: fact_erp_native__payment
+    description: ERP payment transactions at payment grain.
+
+    columns:
+      - name: payment_hk
+        data_tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('prep_hub__payment')
+                field: payment_hk
+
+      - name: payment_nk
+        data_tests:
+          - not_null
+          - unique
+
+      - name: payment_sat_sk
+        data_tests:
+          - not_null
+          - unique
+
+      - name: order_hk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('prep_hub__order')
+                field: order_hk
+
+      - name: customer_hk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_crm_native__customer')
+                field: customer_hk
+
+      - name: payment_amount
+        data_tests:
+          - not_null
+
+      - name: meta__record_source
+        data_tests:
+          - not_null
+
+      - name: meta__loaded_at
+        data_tests:
+          - not_null

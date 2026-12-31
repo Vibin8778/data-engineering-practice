@@ -1,0 +1,233 @@
+version: 2
+
+models:
+  - name: dim__customer
+    description: Unified customer dimension across source systems.
+
+    columns:
+      - name: customer_hk
+        data_tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('prep_hub__customer')
+                field: customer_hk
+
+      - name: customer_nk
+        data_tests:
+          - not_null
+          - unique
+
+      - name: customer_sat_sk
+        data_tests:
+          - not_null
+          - unique
+
+      - name: source_system
+        data_tests:
+          - not_null
+
+      - name: meta__record_source
+        data_tests:
+          - not_null
+
+      - name: meta__loaded_at
+        data_tests:
+          - not_null
+
+  - name: dim__product
+    description: Unified product dimension across source systems.
+
+    columns:
+      - name: product_hk
+        data_tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('prep_hub__product')
+                field: product_hk
+
+      - name: product_nk
+        data_tests:
+          - not_null
+          - unique
+
+      - name: product_sat_sk
+        data_tests:
+          - not_null
+          - unique
+
+      - name: source_system
+        data_tests:
+          - not_null
+
+      - name: meta__record_source
+        data_tests:
+          - not_null
+
+      - name: meta__loaded_at
+        data_tests:
+          - not_null
+
+  - name: dim__supplier
+    description: Unified supplier dimension across source systems.
+
+    columns:
+      - name: supplier_hk
+        data_tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('prep_hub__supplier')
+                field: supplier_hk
+
+      - name: supplier_nk
+        data_tests:
+          - not_null
+          - unique
+
+      - name: supplier_sat_sk
+        data_tests:
+          - not_null
+          - unique
+
+      - name: source_system
+        data_tests:
+          - not_null
+
+      - name: meta__record_source
+        data_tests:
+          - not_null
+
+      - name: meta__loaded_at
+        data_tests:
+          - not_null
+
+  - name: fact__sales
+    description: Unified sales transactions across source systems.
+
+    columns:
+      - name: order_item_hk
+        data_tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('prep_hub__order_item')
+                field: order_item_hk
+
+      - name: order_item_nk
+        data_tests:
+          - not_null
+          - unique
+
+      - name: order_item_sat_sk
+        data_tests:
+          - not_null
+          - unique
+
+      - name: customer_hk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim__customer')
+                field: customer_hk
+
+      - name: product_hk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim__product')
+                field: product_hk
+
+      - name: order_hk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('prep_hub__order')
+                field: order_hk
+
+      - name: quantity
+        data_tests:
+          - not_null
+
+      - name: unit_price
+        data_tests:
+          - not_null
+
+      - name: sales_amount
+        data_tests:
+          - not_null
+
+      - name: source_system
+        data_tests:
+          - not_null
+
+      - name: meta__record_source
+        data_tests:
+          - not_null
+
+      - name: meta__loaded_at
+        data_tests:
+          - not_null
+
+  - name: fact__payment
+    description: Unified payment transactions across source systems.
+
+    columns:
+      - name: payment_hk
+        data_tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('prep_hub__payment')
+                field: payment_hk
+
+      - name: payment_nk
+        data_tests:
+          - not_null
+          - unique
+
+      - name: payment_sat_sk
+        data_tests:
+          - not_null
+          - unique
+
+      - name: customer_hk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim__customer')
+                field: customer_hk
+
+      - name: order_hk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('prep_hub__order')
+                field: order_hk
+
+      - name: payment_amount
+        data_tests:
+          - not_null
+
+      - name: source_system
+        data_tests:
+          - not_null
+
+      - name: meta__record_source
+        data_tests:
+          - not_null
+
+      - name: meta__loaded_at
+        data_tests:
+          - not_null
