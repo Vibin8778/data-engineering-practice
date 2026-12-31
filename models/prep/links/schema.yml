@@ -1,0 +1,167 @@
+version: 2
+
+models:
+
+  - name: prep_link__customer_order
+    description: Relationship between Customer and Order Hubs.
+
+    columns:
+      - name: customer_order_hk
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_hk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('prep_hub__customer')
+                field: customer_hk
+
+      - name: order_hk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('prep_hub__order')
+                field: order_hk
+
+      - name: meta__loaded_at
+        data_tests:
+          - not_null
+
+      - name: meta__record_source
+        data_tests:
+          - not_null
+
+  - name: prep_link__order_order_item
+    description: Relationship between Order and Order Item Hubs.
+
+    columns:
+      - name: order_order_item_hk
+        data_tests:
+          - unique
+          - not_null
+
+      - name: order_hk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('prep_hub__order')
+                field: order_hk
+
+      - name: order_item_hk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('prep_hub__order_item')
+                field: order_item_hk
+
+      - name: meta__loaded_at
+        data_tests:
+          - not_null
+
+      - name: meta__record_source
+        data_tests:
+          - not_null
+  - name: prep_link__order_item_product
+    description: Relationship between Order Item and Product Hubs.
+
+    columns:
+      - name: order_item_product_hk
+        data_tests:
+          - unique
+          - not_null
+
+      - name: order_item_hk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('prep_hub__order_item')
+                field: order_item_hk
+
+      - name: product_hk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('prep_hub__product')
+                field: product_hk
+
+      - name: meta__loaded_at
+        data_tests:
+          - not_null
+
+      - name: meta__record_source
+        data_tests:
+          - not_null
+
+  - name: prep_link__product_supplier
+    description: Relationship between Product and Supplier Hubs.
+
+    columns:
+      - name: product_supplier_hk
+        data_tests:
+          - unique
+          - not_null
+
+      - name: product_hk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('prep_hub__product')
+                field: product_hk
+
+      - name: supplier_hk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('prep_hub__supplier')
+                field: supplier_hk
+
+      - name: meta__loaded_at
+        data_tests:
+          - not_null
+
+      - name: meta__record_source
+        data_tests:
+          - not_null
+        
+  - name: prep_link__order_payment
+    description: Relationship between Order and Payment Hubs.
+
+    columns:
+      - name: order_payment_hk
+        data_tests:
+          - unique
+          - not_null
+
+      - name: order_hk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('prep_hub__order')
+                field: order_hk
+
+      - name: payment_hk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('prep_hub__payment')
+                field: payment_hk
+
+      - name: meta__loaded_at
+        data_tests:
+          - not_null
+
+      - name: meta__record_source
+        data_tests:
+          - not_null
