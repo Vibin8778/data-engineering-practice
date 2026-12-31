@@ -1,0 +1,16 @@
+dbt_dw:
+  target: ci
+
+  outputs:
+    ci:
+      type: sqlserver
+      driver: 'ODBC Driver 18 for SQL Server'
+      server: localhost
+      port: 1433
+      database: DataEngineering_Practice
+      schema: dbt_ci
+      windows_login: true
+      encrypt: true
+      trust_cert: true
+      backend: pyodbc
+      threads: 1
